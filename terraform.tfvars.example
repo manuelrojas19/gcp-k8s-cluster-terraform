@@ -1,0 +1,22 @@
+project_id = "your-gcp-project-id"
+region     = "us-central1"
+zone       = "us-central1-a"
+
+# Network basics (Kubernetes the Hard Way style, but with clearer names)
+network_name   = "k8s-cluster-network"
+subnet_name    = "k8s-cluster-subnet"
+network_cidr   = "10.240.0.0/24"
+
+# Internal pod/network ranges allowed full access
+internal_source_ranges = [
+  "10.240.0.0/24",
+  "10.200.0.0/16",
+]
+
+# Which external ranges can reach SSH (22) and API (6443)
+external_source_ranges = ["0.0.0.0/0"]
+external_allowed_tcp_ports = ["22", "6443"]
+
+# Static IP for the Kubernetes API load balancer
+api_address_name = "k8s-api-address"
+
